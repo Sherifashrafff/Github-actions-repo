@@ -9,7 +9,7 @@ jobs:
     steps:
     - name: Publish a version variable
       id: exporter
-      run: echo "version=v1.0" >> $GITHUB_OUTPUT
+      run: echo "version=v1.0" >> "$GITHUB_OUTPUT"
   deploy:
     needs: build
     runs-on: ubuntu-22.04
