@@ -1,0 +1,22 @@
+name: artifact
+on:
+    workflow_dispatch: 
+
+jobs:
+    create:
+        runs-on: ubuntu-22.04
+        steps:
+            - run: echo "Hello From artifact file" >> report.txt
+            - uses: actions/upload-artifact@v7
+              with:
+                name: my-report
+                path: report.txt
+                  
+    read:
+        needs: create
+        runs-on: ubuntu-22.04
+        steps:
+            - uses: actions/download-artifact@v7
+              with:
+                  name: my-report
+            - run: cat report.txt
