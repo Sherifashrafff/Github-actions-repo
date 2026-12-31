@@ -7,5 +7,5 @@ test("adds two numbers", () => {
 });
 
 test("handles negative numbers", () => {
-  assert.strictEqual(sum(-2, 1), -1);
+  assert.strictEqual(sum(-2,1),-1);
 });
