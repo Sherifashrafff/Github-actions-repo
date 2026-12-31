@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu:latest
+    runs-on: ubuntu-22.04
     outputs:
       version: ${{steps.exporter.output.version}}
     steps:
@@ -12,7 +12,7 @@ jobs:
       run: echo "version=v1.0" >> $GITHUB_OUTPUT
   deploy:
     needs: build
-    runs-on: ubuntu:latest
+    runs-on: ubuntu-22.04
     steps:
       - name: echo the version value
         env:
