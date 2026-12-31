@@ -12,7 +12,7 @@ jobs:
               env:
                 TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
-                echo "$TOKEN" | docker login ghcr.io -u "$GITHUB__ACTOR" --password-stdin
+                echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
             - name: Push
               run: |
                 IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
