@@ -12,7 +12,7 @@ jobs:
       run: echo "version=v1.0" >> $GITHUB_OUTPUT
   deploy:
     needs: build
-    runs-on: ubuntu:latese
+    runs-on: ubuntu:latest
     steps:
       - name: echo the version value
         env:
