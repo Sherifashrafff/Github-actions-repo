@@ -1,0 +1,10 @@
+name: Docker
+on:
+    workflow_dispatch: 
+jobs:
+    image:
+        runs-on: ubuntu-22.04
+        steps:
+            - uses: actions/checkout@v7
+            - run: docker build -t myapp:test .
+            - run: docker run --rm myapp:test
