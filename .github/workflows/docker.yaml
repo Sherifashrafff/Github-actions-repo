@@ -1,6 +1,10 @@
 name: Docker
 on:
     workflow_dispatch: 
+permissions:
+  contents: read       # read my code
+  packages: write      # push images to GHCR
+
 jobs:
     image:
         runs-on: ubuntu-22.04
