@@ -22,3 +22,9 @@ jobs:
                 IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
                 docker tag myapp:test "$IMAGE"
                 docker push "$IMAGE"
+    deploy:
+        needs: image
+        runs-on: ubuntu-22.04
+        environment: production
+        steps:
+          - run: echo "Deploying version $GITHUB_SHA to production"
